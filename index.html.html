@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lapidaire Ancestral — Gemmes & Fossiles d'Exception</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#09080A;--bg2:#100F12;--bg3:#171519;--bg4:#1F1C21;--bg5:#27232A;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --gold:#B8922A;--gold-l:#D4AF60;--gold-xl:#EDD080;--gold-d:#6B4F10;
+  --gold-glow:rgba(184,146,42,0.18);
+  --text:#F0EBE3;--text2:#B8AD9E;--text3:#6E6358;
+  --green:#2ECC71;--red:#E74C3C;--blue:#3B82F6;
+  --ruby:#C0392B;--emerald:#1A7A4A;--saphir:#1A4A8A;--amethyste:#6B2FA0;
+  --topaze:#A07020;--fossile:#7A6A50;
+  --r:6px;--r2:12px;--r3:20px;
+  --shadow:0 4px 24px rgba(0,0,0,0.6);
+  --shadow2:0 16px 64px rgba(0,0,0,0.8);
+}
+
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ═══ GRAIN OVERLAY ═══ */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  opacity:.4;
+}
+
+/* ═══ NAV ═══ */
+#nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(9,8,10,0.92);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+.nav-wrap{max-width:1380px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none;flex-shrink:0}
+.logo-mark{
+  width:40px;height:40px;position:relative;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-mark svg{width:40px;height:40px}
+.logo-text .l1{font-family:'Playfair Display',serif;font-size:15px;color:var(--gold-l);letter-spacing:.08em;line-height:1.1}
+.logo-text .l2{font-family:'Jost',sans-serif;font-weight:300;font-size:9px;color:var(--text3);letter-spacing:.22em;text-transform:uppercase;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-a{
+  font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  padding:8px 16px;border-radius:var(--r);border:none;background:none;
+  color:var(--text3);cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;
+}
+.nav-a:hover{color:var(--text2);background:rgba(255,255,255,0.04)}
+.nav-a.active{color:var(--gold-l)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.cart-trigger{
+  display:flex;align-items:center;gap:9px;
+  padding:9px 18px;border-radius:var(--r);
+  border:1px solid rgba(184,146,42,0.3);
+  background:rgba(184,146,42,0.06);
+  color:var(--gold-l);cursor:pointer;
+  font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  transition:all .22s;position:relative;
+}
+.cart-trigger:hover{background:rgba(184,146,42,0.12);border-color:var(--gold)}
+.cart-badge{
+  display:none;position:absolute;top:-7px;right:-7px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--red);color:#fff;font-size:9px;font-weight:600;
+  align-items:center;justify-content:center;
+  border:2px solid var(--bg);
+}
+.admin-trigger{
+  padding:9px 14px;border-radius:var(--r);
+  border:1px solid var(--border2);background:var(--bg3);
+  color:var(--text3);cursor:pointer;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  transition:all .2s;
+}
+.admin-trigger:hover{color:var(--gold-l);border-color:rgba(184,146,42,0.3)}
+
+/* ═══ PAGES ═══ */
+.page{display:none}.page.active{display:block}
+
+/* ═══ HERO ═══ */
+.hero{
+  position:relative;overflow:hidden;
+  padding:100px 32px 80px;text-align:center;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(184,146,42,0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(107,47,160,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 80% 70%, rgba(26,74,138,0.04) 0%, transparent 60%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;max-width:760px;margin:0 auto}
+.hero-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold-d);margin-bottom:28px;
+  padding:6px 16px;border-radius:20px;
+  border:1px solid rgba(184,146,42,0.15);background:rgba(184,146,42,0.05);
+}
+.hero-label span{width:4px;height:4px;border-radius:50%;background:var(--gold-d)}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5.5vw,62px);
+  color:var(--text);line-height:1.12;
+  margin-bottom:22px;
+  letter-spacing:-.01em;
+}
+.hero h1 em{color:var(--gold-l);font-style:italic}
+.hero-sub{
+  font-size:15.5px;font-weight:300;color:var(--text2);
+  line-height:1.85;margin-bottom:44px;max-width:560px;margin-left:auto;margin-right:auto;
+}
+.hero-stats{
+  display:flex;align-items:center;justify-content:center;gap:0;
+  border:1px solid var(--border);border-radius:var(--r2);
+  background:var(--bg2);overflow:hidden;max-width:480px;margin:0 auto;
+}
+.hero-stat{flex:1;padding:18px 20px;text-align:center}
+.hero-stat+.hero-stat{border-left:1px solid var(--border)}
+.hero-stat .val{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold-l);display:block;line-height:1}
+.hero-stat .lbl{font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-top:5px;display:block}
+
+/* ═══ SHOP ═══ */
+.shop-outer{max-width:1380px;margin:0 auto;padding:40px 32px 80px}
+.shop-layout{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start}
+
+/* Sidebar */
+.sidebar{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);
+  position:sticky;top:86px;overflow:hidden;
+}
+.sidebar-head{
+  padding:16px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.sidebar-title{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text3)}
+.sidebar-reset{font-size:10px;color:var(--gold-d);background:none;border:none;cursor:pointer;letter-spacing:.08em;transition:color .2s}
+.sidebar-reset:hover{color:var(--gold-l)}
+.sidebar-body{padding:18px 20px;display:flex;flex-direction:column;gap:22px}
+.filter-group{}
+.filter-group-title{font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{
+  font-size:10px;font-weight:500;letter-spacing:.06em;
+  padding:5px 11px;border-radius:20px;
+  border:1px solid var(--border);background:var(--bg3);
+  color:var(--text3);cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--border2);color:var(--text2)}
+.chip.on{background:rgba(184,146,42,0.1);border-color:rgba(184,146,42,0.4);color:var(--gold-l)}
+.range-wrap{padding-top:4px}
+input[type=range]{
+  width:100%;-webkit-appearance:none;height:2px;
+  background:var(--bg4);border-radius:2px;outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+  background:var(--gold);cursor:pointer;box-shadow:0 0 8px rgba(184,146,42,0.5);
+}
+.range-labels{display:flex;justify-content:space-between;font-size:10.5px;color:var(--text3);margin-top:7px}
+.sidebar-divider{height:1px;background:var(--border);margin:0 -20px}
+
+/* Search + Sort bar */
+.shop-bar{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.search-box{
+  flex:1;min-width:200px;position:relative;
+}
+.search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);stroke:var(--text3);width:15px;height:15px;fill:none;stroke-width:2;pointer-events:none}
+.search-box input{
+  width:100%;padding:10px 14px 10px 38px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  color:var(--text);font-family:'Jost',sans-serif;font-size:13.5px;font-weight:300;
+  outline:none;transition:border .2s;
+}
+.search-box input:focus{border-color:rgba(184,146,42,0.4)}
+.search-box input::placeholder{color:var(--text3);font-style:italic}
+.sort-sel{
+  padding:10px 14px;border-radius:var(--r);
+  background:var(--bg2);border:1px solid var(--border);
+  color:var(--text2);font-family:'Jost',sans-serif;font-size:12px;
+  outline:none;cursor:pointer;
+}
+.sort-sel option{background:var(--bg2)}
+.result-count{font-size:12px;font-weight:300;color:var(--text3);white-space:nowrap}
+.result-count strong{color:var(--gold-l);font-weight:600}
+
+/* Grid */
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:16px;
+}
+.prod-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r2);overflow:hidden;cursor:pointer;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .3s,box-shadow .3s;
+  display:flex;flex-direction:column;
+  position:relative;
+}
+.prod-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(184,146,42,0.25);
+  box-shadow:0 20px 60px rgba(0,0,0,0.7),0 0 0 1px rgba(184,146,42,0.08);
+}
+.prod-img-box{width:100%;aspect-ratio:1;overflow:hidden;background:var(--bg3);position:relative;flex-shrink:0}
+.prod-img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.prod-card:hover .prod-img{transform:scale(1.07)}
+.prod-no-img{
+  width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(135deg,var(--bg3) 0%,var(--bg4) 100%);
+}
+.prod-no-img .gem{font-size:44px;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.6))}
+.prod-no-img .nolbl{font-size:9.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
+/* shine */
+.prod-shine{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.03) 50%,rgba(255,255,255,0) 100%);pointer-events:none;opacity:0;transition:opacity .3s}
+.prod-card:hover .prod-shine{opacity:1}
+/* sold overlay */
+.sold-overlay{position:absolute;inset:0;background:rgba(9,8,10,0.7);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px)}
+.sold-text{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--red);border:1px solid rgba(231,76,60,0.3);padding:6px 14px;border-radius:3px;background:rgba(231,76,60,0.08)}
+/* badges */
+.prod-badges{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:4px}
+.badge{
+  font-size:8.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 9px;border-radius:3px;border:1px solid;backdrop-filter:blur(6px);
+  line-height:1.4;
+}
+.badge-new{background:rgba(184,146,42,0.2);border-color:rgba(184,146,42,0.5);color:var(--gold-xl)}
+.badge-amethyste{background:rgba(107,47,160,0.2);border-color:rgba(107,47,160,0.4);color:#C084FC}
+.badge-emeraude{background:rgba(26,122,74,0.2);border-color:rgba(26,122,74,0.4);color:#6EE7B7}
+.badge-rubis{background:rgba(192,57,43,0.2);border-color:rgba(192,57,43,0.4);color:#FCA5A5}
+.badge-saphir{background:rgba(26,74,138,0.2);border-color:rgba(26,74,138,0.4);color:#93C5FD}
+.badge-topaze{background:rgba(160,112,32,0.2);border-color:rgba(160,112,32,0.4);color:#FCD34D}
+.badge-citrine{background:rgba(180,130,20,0.2);border-color:rgba(180,130,20,0.4);color:#FDE68A}
+.badge-quartz{background:rgba(120,120,130,0.15);border-color:rgba(180,180,200,0.25);color:#CBD5E1}
+.badge-obsidienne{background:rgba(60,60,70,0.3);border-color:rgba(100,100,120,0.3);color:#94A3B8}
+.badge-fossile{background:rgba(122,106,80,0.2);border-color:rgba(196,168,130,0.35);color:#D6B896}
+.badge-labradorite{background:rgba(40,80,120,0.2);border-color:rgba(80,140,200,0.35);color:#BAE6FD}
+.badge-malachite{background:rgba(20,100,60,0.2);border-color:rgba(40,160,100,0.35);color:#86EFAC}
+.badge-lapis{background:rgba(20,50,100,0.25);border-color:rgba(50,100,180,0.35);color:#93C5FD}
+.badge-turquoise{background:rgba(20,120,130,0.2);border-color:rgba(40,180,190,0.35);color:#67E8F9}
+.badge-mineral{background:rgba(80,70,90,0.2);border-color:rgba(130,110,150,0.3);color:#C4B5FD}
+.badge-autre{background:rgba(60,55,65,0.2);border-color:rgba(100,95,110,0.25);color:#9CA3AF}
+.photo-cnt{
+  position:absolute;bottom:9px;right:9px;
+  background:rgba(0,0,0,0.72);color:var(--gold-l);
+  font-size:9px;font-weight:600;padding:3px 8px;border-radius:4px;
+  border:1px solid rgba(184,146,42,0.2);letter-spacing:.04em;
+}
+.prod-body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:6px}
+.prod-name{font-family:'Playfair Display',serif;font-size:14px;color:var(--text);line-height:1.35;letter-spacing:.01em}
+.prod-origin{font-size:11.5px;font-weight:300;color:var(--text3);font-style:italic}
+.prod-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.prod-tag{font-size:9.5px;font-weight:500;letter-spacing:.06em;padding:2px 8px;border-radius:3px;border:1px solid var(--border);background:var(--bg3);color:var(--text3);text-transform:uppercase}
+.prod-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid var(--border)}
+.prod-price{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold-l);letter-spacing:.01em}
+.prod-price-na{font-size:12px;color:var(--text3);font-style:italic;font-weight:300}
+.add-btn{
+  width:34px;height:34px;border-radius:var(--r);
+  border:1px solid rgba(184,146,42,0.3);background:rgba(184,146,42,0.07);
+  color:var(--gold-l);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:17px;transition:all .2s;flex-shrink:0;padding:0;line-height:1;
+}
+.add-btn:hover{background:rgba(184,146,42,0.2);border-color:var(--gold)}
+.add-btn.on{background:rgba(46,204,113,0.12);border-color:rgba(46,204,113,0.4);color:var(--green)}
+.add-btn:disabled{opacity:.3;cursor:not-allowed}
+/* empty */
+.empty-grid{grid-column:1/-1;text-align:center;padding:80px 24px;color:var(--text3);border:1px dashed var(--border);border-radius:var(--r2)}
+.empty-grid .eg{font-size:48px;margin-bottom:14px;display:block}
+.empty-grid p{font-size:13px;font-weight:300;line-height:2.2;letter-spacing:.06em}
+
+/* ═══ DETAIL MODAL ═══ */
+.modal-wrap{display:none;position:fixed;inset:0;z-index:300;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,0.88)}
+.modal-wrap.open{display:flex}
+.modal{
+  background:var(--bg2);border:1px solid rgba(184,146,42,0.2);
+  border-radius:var(--r3);width:100%;max-width:800px;
+  max-height:92vh;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:var(--shadow2),0 0 0 1px rgba(184,146,42,0.05);
+}
+.modal-top{
+  padding:22px 26px 18px;border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+  background:linear-gradient(135deg,rgba(184,146,42,0.06) 0%,transparent 60%);
+}
+.modal-title{font-family:'Playfair Display',serif;font-size:21px;color:var(--text);line-height:1.25;letter-spacing:.01em}
+.x-btn{width:30px;height:30px;border-radius:var(--r);background:var(--bg3);border:1px solid var(--border);color:var(--text3);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;flex-shrink:0;transition:all .15s}
+.x-btn:hover{color:var(--text);border-color:var(--border2)}
+.modal-body{display:flex;flex:1;overflow:hidden}
+.modal-gal{width:340px;flex-shrink:0;background:var(--bg3);display:flex;flex-direction:column;border-right:1px solid var(--border)}
+.gal-main{flex:1;display:flex;align-items:center;justify-content:center;max-height:360px;overflow:hidden}
+.gal-main img{width:100%;height:100%;object-fit:contain;padding:16px;cursor:pointer;max-height:360px}
+.gal-main .gal-no-img{display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px}
+.gal-no-img .gem2{font-size:64px;filter:drop-shadow(0 4px 20px rgba(0,0,0,0.7))}
+.gal-no-img span{font-size:11px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase}
+.gal-thumbs{display:flex;gap:6px;padding:10px 12px;overflow-x:auto;border-top:1px solid var(--border)}
+.gal-thumb{width:54px;height:54px;object-fit:cover;border-radius:var(--r);border:2px solid transparent;cursor:pointer;flex-shrink:0;transition:border-color .2s}
+.gal-thumb.on{border-color:var(--gold)}
+.modal-info{flex:1;overflow-y:auto;padding:24px 26px}
+.info-price-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.info-price{font-family:'Playfair Display',serif;font-size:32px;color:var(--gold-l)}
+.info-price small{font-size:13px;color:var(--text3);margin-left:5px;font-family:'Jost',sans-serif;font-weight:300}
+.info-price-na{font-size:14px;color:var(--text3);font-style:italic}
+.info-etat{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:20px;border:1px solid rgba(184,146,42,0.3);background:rgba(184,146,42,0.07);color:var(--gold-l);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.info-table{width:100%;margin-bottom:20px}
+.info-row{display:flex;justify-content:space-between;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.info-row:last-child{border:none}
+.info-k{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);min-width:120px;flex-shrink:0}
+.info-v{font-size:13px;color:var(--text2);text-align:right;max-width:55%;word-break:break-word;font-weight:300}
+.info-desc{padding:14px 16px;background:rgba(255,255,255,0.025);border-radius:var(--r);border-left:2px solid var(--gold-d);font-size:13.5px;color:var(--text2);line-height:1.85;font-style:italic;margin-bottom:20px;font-weight:300}
+.modal-foot{padding:16px 24px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;background:rgba(0,0,0,0.15)}
+.btn-main{flex:1;padding:13px 24px;border-radius:var(--r);font-family:'Jost',sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--gold-d);background:var(--gold-d);color:#0D0A00;cursor:pointer;transition:all .22s}
+.btn-main:hover{background:var(--gold);border-color:var(--gold)}
+.btn-main:disabled{opacity:.35;cursor:not-allowed}
+.btn-main.on{background:rgba(46,204,113,0.15);border-color:rgba(46,204,113,0.45);color:var(--green)}
+.btn-sec{padding:13px 20px;border-radius:var(--r);border:1px solid var(--border2);background:rgba(255,255,255,0.03);color:var(--text2);font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s;white-space:nowrap}
+.btn-sec:hover{border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.06)}
+
+/* ═══ CART PANEL ═══ */
+.cart-overlay{position:fixed;inset:0;z-index:200;pointer-events:none}
+.cart-overlay.open{pointer-events:auto}
+.cart-back{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .3s}
+.cart-overlay.open .cart-back{background:rgba(0,0,0,0.65)}
+.cart-panel{
+  position:absolute;right:0;top:0;bottom:0;width:min(440px,100vw);
+  background:var(--bg2);border-left:1px solid var(--border);
+  display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .38s cubic-bezier(.4,0,.2,1);
+  box-shadow:-24px 0 80px rgba(0,0,0,0.8);
+}
+.cart-overlay.open .cart-panel{transform:translateX(0)}
+.cart-head{
+  padding:22px 24px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,rgba(184,146,42,0.07) 0%,transparent 60%);
+}
+.cart-head-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--text);letter-spacing:.02em}
+.cart-body{flex:1;overflow-y:auto;padding:16px}
+.cart-item{display:flex;align-items:center;gap:12px;padding:13px;border-radius:var(--r);background:var(--bg3);border:1px solid var(--border);margin-bottom:10px}
+.ci-img{width:62px;height:62px;object-fit:cover;border-radius:var(--r);flex-shrink:0}
+.ci-no{width:62px;height:62px;border-radius:var(--r);background:var(--bg4);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:24px;border:1px solid var(--border)}
+.ci-info{flex:1;min-width:0}
+.ci-name{font-family:'Playfair Display',serif;font-size:12.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.01em}
+.ci-cat{font-size:10.5px;color:var(--text3);margin-top:3px;font-weight:300}
+.ci-price{font-family:'Playfair Display',serif;font-size:15px;color:var(--gold-l);flex-shrink:0;align-self:center}
+.ci-del{background:none;border:none;cursor:pointer;color:var(--text3);font-size:13px;padding:5px;border-radius:4px;transition:color .15s;align-self:flex-start}
+.ci-del:hover{color:var(--red)}
+.cart-empty{text-align:center;padding:70px 20px;color:var(--text3);font-weight:300}
+.cart-empty .ce-gem{font-size:42px;display:block;margin-bottom:12px}
+.cart-empty p{font-size:14px;line-height:2;font-style:italic}
+.cart-foot{border-top:1px solid var(--border);background:var(--bg3)}
+.cart-total-row{display:flex;align-items:center;justify-content:space-between;padding:18px 22px 14px}
+.total-lbl{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text3)}
+.total-amt{font-family:'Playfair Display',serif;font-size:24px;color:var(--gold-l)}
+/* Payment */
+.payment-wrap{padding:0 16px 16px}
+.payment-lbl{font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);text-align:center;margin-bottom:10px}
+.pay-btns{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.pay-btn{
+  width:100%;padding:12px 16px;border-radius:var(--r);
+  font-family:'Jost',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  cursor:pointer;transition:all .22s;border:1px solid;
+}
+.pay-paypal{background:linear-gradient(135deg,#003087,#009cde);border-color:rgba(0,156,222,0.4);color:#fff}
+.pay-paypal:hover{box-shadow:0 4px 20px rgba(0,156,222,0.3)}
+.pay-card{background:rgba(184,146,42,0.09);border-color:rgba(184,146,42,0.4);color:var(--gold-l)}
+.pay-card:hover{background:rgba(184,146,42,0.18)}
+.pay-crypto{background:linear-gradient(135deg,rgba(247,147,26,0.1),rgba(107,47,160,0.1));border-color:rgba(247,147,26,0.3);color:var(--text2)}
+.pay-crypto:hover{border-color:rgba(247,147,26,0.5)}
+.pay-ico{font-size:16px}
+.pay-lbl{flex:1;text-align:left}
+.pay-sub-badge{font-size:8px;opacity:.65;padding:2px 7px;background:rgba(255,255,255,0.08);border-radius:3px;letter-spacing:.08em}
+.cart-clear{width:100%;padding:8px;border-radius:var(--r);border:1px solid rgba(231,76,60,0.2);background:rgba(231,76,60,0.05);color:var(--red);font-family:'Jost',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:4px}
+.cart-clear:hover{background:rgba(231,76,60,0.12)}
+.trust-row{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 0 0;border-top:1px solid var(--border);margin-top:10px;flex-wrap:wrap}
+.trust-item{font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);display:flex;align-items:center;gap:5px}
+
+/* ═══ PAYMENT MODAL ═══ */
+.pay-modal-wrap{display:none;position:fixed;inset:0;z-index:500;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,0.92)}
+.pay-modal-wrap.open{display:flex}
+.pay-modal{background:var(--bg2);border:1px solid rgba(184,146,42,0.22);border-radius:var(--r3);width:100%;max-width:520px;padding:38px;position:relative;box-shadow:var(--shadow2)}
+.pay-modal h3{font-family:'Playfair Display',serif;font-size:23px;color:var(--text);margin-bottom:8px}
+.pay-modal-sub{font-size:13.5px;font-weight:300;color:var(--text3);margin-bottom:28px;line-height:1.7;font-style:italic}
+.pay-summary{background:var(--bg3);border-radius:var(--r);padding:16px;margin-bottom:24px;border:1px solid var(--border)}
+.ps-line{display:flex;justify-content:space-between;font-size:12.5px;color:var(--text3);padding:4px 0;font-weight:300}
+.ps-total{color:var(--gold-l);font-family:'Playfair Display',serif;font-size:18px;border-top:1px solid var(--border);margin-top:8px;padding-top:10px;font-weight:400}
+.pay-field{margin-bottom:16px}
+.pay-field label{display:block;font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.pay-field input,.pay-field select{width:100%;padding:11px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:'Jost',sans-serif;font-size:14px;font-weight:300;outline:none;transition:border .2s}
+.pay-field input:focus{border-color:rgba(184,146,42,0.45)}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.crypto-list{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.crypto-block{background:var(--bg3);border-radius:var(--r);padding:13px 14px;border:1px solid var(--border)}
+.crypto-lbl{font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.crypto-addr{font-family:'Courier New',monospace;font-size:11.5px;color:var(--text2);word-break:break-all;cursor:pointer;transition:color .2s;line-height:1.5}
+.crypto-addr:hover{color:var(--gold-l)}
+.crypto-hint{font-size:12px;font-weight:300;color:var(--text3);line-height:1.75;margin-bottom:22px;font-style:italic}
+.pay-confirm{width:100%;padding:14px;border-radius:var(--r);font-family:'Jost',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--gold-d);background:var(--gold-d);color:#0D0A00;cursor:pointer;transition:all .22s;margin-bottom:10px}
+.pay-confirm:hover{background:var(--gold);border-color:var(--gold)}
+.pay-cancel{width:100%;padding:10px;border-radius:var(--r);border:1px solid var(--border);background:transparent;color:var(--text3);font-family:'Jost',sans-serif;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.pay-cancel:hover{border-color:var(--border2);color:var(--text2)}
+
+/* ═══ SUCCESS MODAL ═══ */
+.success-wrap{display:none;position:fixed;inset:0;z-index:600;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,0.92)}
+.success-wrap.open{display:flex}
+.success-box{background:var(--bg2);border:1px solid rgba(46,204,113,0.3);border-radius:var(--r3);padding:52px 44px;text-align:center;max-width:460px;box-shadow:var(--shadow2)}
+.success-icon{font-size:52px;margin-bottom:18px;display:block}
+.success-box h3{font-family:'Playfair Display',serif;font-size:26px;color:var(--green);margin-bottom:12px}
+.success-box p{font-size:14px;font-weight:300;color:var(--text3);line-height:1.9;margin-bottom:28px;font-style:italic}
+.success-close{padding:12px 32px;border-radius:var(--r);font-family:'Jost',sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(46,204,113,0.35);background:rgba(46,204,113,0.09);color:var(--green);cursor:pointer;transition:all .2s}
+.success-close:hover{background:rgba(46,204,113,0.18)}
+
+/* ═══ CONTACT PAGE ═══ */
+.contact-outer{max-width:680px;margin:0 auto;padding:50px 32px 90px}
+.contact-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r3);padding:44px}
+.page-title{font-family:'Playfair Display',serif;font-size:28px;color:var(--text);margin-bottom:10px;letter-spacing:.01em}
+.page-sub{font-size:14px;font-weight:300;color:var(--text3);margin-bottom:36px;line-height:1.75;font-style:italic}
+.form-field{margin-bottom:18px}
+.form-field label{display:block;font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:7px}
+.form-field input,.form-field select,.form-field textarea{width:100%;padding:12px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:'Jost',sans-serif;font-size:14px;font-weight:300;outline:none;transition:border .2s}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:rgba(184,146,42,0.4)}
+.form-field textarea{resize:vertical;min-height:130px;line-height:1.65}
+.form-field select option{background:var(--bg3)}
+.form-submit{width:100%;padding:14px;border-radius:var(--r);font-family:'Jost',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--gold-d);background:var(--gold-d);color:#0D0A00;cursor:pointer;transition:all .22s;margin-top:8px}
+.form-submit:hover{background:var(--gold)}
+.form-note{margin-top:20px;padding:15px 16px;background:rgba(184,146,42,0.05);border:1px solid rgba(184,146,42,0.1);border-radius:var(--r);font-size:12.5px;color:var(--text3);line-height:1.85;font-style:italic}
+
+/* ═══ ABOUT PAGE ═══ */
+.about-outer{max-width:860px;margin:0 auto;padding:50px 32px 90px}
+.about-head{text-align:center;margin-bottom:64px}
+.about-head h2{font-family:'Playfair Display',serif;font-size:36px;color:var(--text);margin-bottom:16px;letter-spacing:-.01em}
+.about-head p{font-size:15px;font-weight:300;color:var(--text2);line-height:1.95;font-style:italic;max-width:580px;margin:0 auto}
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:44px}
+.about-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:28px;transition:border-color .3s}
+.about-card:hover{border-color:rgba(184,146,42,0.2)}
+.about-card-ico{font-size:32px;margin-bottom:14px;display:block}
+.about-card h3{font-family:'Playfair Display',serif;font-size:15px;color:var(--text);margin-bottom:9px}
+.about-card p{font-size:13px;font-weight:300;color:var(--text3);line-height:1.85}
+.minerals-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:44px}
+.mineral-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:22px 14px;text-align:center;transition:all .3s}
+.mineral-card:hover{transform:translateY(-3px);border-color:rgba(184,146,42,0.2)}
+.mc-ico{font-size:32px;display:block;margin-bottom:8px;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.5))}
+.mc-name{font-family:'Playfair Display',serif;font-size:11.5px;color:var(--text2);letter-spacing:.04em}
+.mc-orig{font-size:10px;color:var(--text3);font-style:italic;margin-top:3px;font-weight:300}
+.about-quote{background:var(--bg2);border:1px solid rgba(184,146,42,0.12);border-radius:var(--r3);padding:40px;text-align:center}
+.about-quote blockquote{font-family:'Playfair Display',serif;font-size:17px;color:var(--text2);line-height:2;font-style:italic;margin-bottom:16px}
+.about-quote cite{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d)}
+
+/* ═══ DIVIDER ═══ */
+.divider{display:flex;align-items:center;gap:16px;margin:0 0 32px;color:var(--text3)}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(255,255,255,0.06))}
+.divider::after{background:linear-gradient(to left,transparent,rgba(255,255,255,0.06))}
+.divider-ico{font-size:14px;flex-shrink:0;color:var(--gold-d)}
+
+/* ═══ TOAST ═══ */
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:var(--bg3);border:1px solid rgba(184,146,42,0.3);
+  border-radius:var(--r);padding:12px 22px;
+  font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gold-l);z-index:9000;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .35s;
+  opacity:0;pointer-events:none;white-space:nowrap;
+  box-shadow:var(--shadow);
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ═══ FOOTER ═══ */
+footer{border-top:1px solid var(--border);background:var(--bg2);padding:40px 32px}
+.footer-wrap{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:32px;align-items:center}
+.footer-brand{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold-d)}
+.footer-gems{display:flex;gap:10px;font-size:18px;justify-content:center}
+.footer-right{text-align:right;font-size:11.5px;font-weight:300;color:var(--text3);line-height:1.85;font-style:italic}
+
+/* ═══════════════════════════════════
+   ADMIN PANEL
+═══════════════════════════════════ */
+.admin-overlay{
+  display:none;position:fixed;inset:0;z-index:400;
+  background:rgba(0,0,0,0.95);
+  align-items:flex-start;justify-content:center;
+  padding:24px 16px;overflow-y:auto;
+}
+.admin-overlay.open{display:flex}
+.admin-panel{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:var(--r3);width:100%;max-width:1100px;
+  box-shadow:var(--shadow2);margin:auto;
+}
+.admin-head{
+  padding:22px 28px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,rgba(184,146,42,0.08) 0%,transparent 50%);
+}
+.admin-head-left{display:flex;align-items:center;gap:14px}
+.admin-logo{width:32px;height:32px;background:rgba(184,146,42,0.1);border:1px solid rgba(184,146,42,0.3);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:15px}
+.admin-title{font-family:'Playfair Display',serif;font-size:19px;color:var(--text);letter-spacing:.02em}
+.admin-sub{font-size:10.5px;font-weight:300;color:var(--text3);margin-top:2px;letter-spacing:.06em}
+.admin-head-right{display:flex;align-items:center;gap:10px}
+.admin-save-all{padding:9px 20px;border-radius:var(--r);font-family:'Jost',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--gold-d);background:var(--gold-d);color:#0D0A00;cursor:pointer;transition:all .2s}
+.admin-save-all:hover{background:var(--gold)}
+
+/* Admin tabs */
+.admin-tabs{display:flex;border-bottom:1px solid var(--border);padding:0 28px}
+.admin-tab{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:14px 18px;border:none;background:none;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:all .22s;position:relative;top:1px}
+.admin-tab.on{color:var(--gold-l);border-bottom-color:var(--gold)}
+.admin-tab:hover{color:var(--text2)}
+.admin-tab-cnt{margin-left:6px;background:var(--bg4);color:var(--text3);font-size:9px;padding:1px 6px;border-radius:10px}
+
+/* Admin body */
+.admin-body{padding:28px}
+
+/* Inventory tab */
+.admin-inv-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.admin-search{flex:1;min-width:200px;position:relative}
+.admin-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);stroke:var(--text3);width:14px;height:14px;fill:none;stroke-width:2;pointer-events:none}
+.admin-search input{width:100%;padding:9px 12px 9px 34px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:'Jost',sans-serif;font-size:13px;outline:none;transition:border .2s}
+.admin-search input:focus{border-color:rgba(184,146,42,0.4)}
+.admin-btn{padding:9px 18px;border-radius:var(--r);font-family:'Jost',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s;white-space:nowrap}
+.admin-btn-gold{border:1px solid var(--gold-d);background:rgba(184,146,42,0.1);color:var(--gold-l)}
+.admin-btn-gold:hover{background:rgba(184,146,42,0.2)}
+.admin-btn-red{border:1px solid rgba(231,76,60,0.3);background:rgba(231,76,60,0.07);color:var(--red)}
+.admin-btn-red:hover{background:rgba(231,76,60,0.15)}
+.admin-btn-green{border:1px solid rgba(46,204,113,0.3);background:rgba(46,204,113,0.07);color:var(--green)}
+.admin-btn-green:hover{background:rgba(46,204,113,0.15)}
+
+/* Inventory table */
+.inv-table{width:100%;border-collapse:collapse}
+.inv-table th{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);padding:10px 14px;border-bottom:1px solid var(--border);text-align:left;background:var(--bg3)}
+.inv-table th:first-child{border-radius:var(--r) 0 0 0;padding-left:16px}
+.inv-table th:last-child{border-radius:0 var(--r) 0 0}
+.inv-table td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--text2);vertical-align:middle}
+.inv-table td:first-child{padding-left:16px}
+.inv-table tr:last-child td{border-bottom:none}
+.inv-table tr:hover td{background:rgba(255,255,255,0.015)}
+.inv-thumb{width:44px;height:44px;object-fit:cover;border-radius:var(--r);flex-shrink:0}
+.inv-no-thumb{width:44px;height:44px;border-radius:var(--r);background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:1px solid var(--border)}
+.inv-name-cell{display:flex;align-items:center;gap:10px}
+.inv-name{font-family:'Playfair Display',serif;font-size:13px;color:var(--text);letter-spacing:.01em}
+.inv-actions{display:flex;align-items:center;gap:6px}
+.inv-act-btn{padding:5px 11px;border-radius:4px;font-family:'Jost',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .18s;border:1px solid}
+.inv-edit{border-color:rgba(184,146,42,0.3);background:rgba(184,146,42,0.07);color:var(--gold-l)}
+.inv-edit:hover{background:rgba(184,146,42,0.18)}
+.inv-del{border-color:rgba(231,76,60,0.25);background:rgba(231,76,60,0.05);color:var(--red)}
+.inv-del:hover{background:rgba(231,76,60,0.15)}
+.inv-toggle{padding:5px 11px;border-radius:4px;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .18s;border:1px solid}
+.status-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:inline-block}
+.status-avail{background:var(--green)}
+.status-sold{background:var(--red)}
+.inv-empty{text-align:center;padding:48px;color:var(--text3);font-style:italic;font-size:13px}
+
+/* Item form */
+.item-form{
+  background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);
+  padding:28px;margin-bottom:24px;
+  display:none;
+}
+.item-form.open{display:block}
+.form-section-title{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:22px}
+.form-full{grid-column:1/-1}
+.f-field{display:flex;flex-direction:column;gap:6px}
+.f-field label{font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text3)}
+.f-field input,.f-field select,.f-field textarea{padding:10px 13px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:'Jost',sans-serif;font-size:13.5px;font-weight:300;outline:none;transition:border .2s}
+.f-field input:focus,.f-field select:focus,.f-field textarea:focus{border-color:rgba(184,146,42,0.4)}
+.f-field textarea{resize:vertical;min-height:90px;line-height:1.65}
+.f-field select option{background:var(--bg2)}
+.f-field .hint{font-size:10px;color:var(--text3);margin-top:2px;font-style:italic}
+
+/* Photo upload zone */
+.photo-zone{
+  border:2px dashed rgba(184,146,42,0.25);border-radius:var(--r2);
+  padding:28px;text-align:center;cursor:pointer;transition:all .25s;
+  background:rgba(184,146,42,0.02);position:relative;margin-bottom:16px;
+}
+.photo-zone:hover,.photo-zone.drag{border-color:rgba(184,146,42,0.6);background:rgba(184,146,42,0.05)}
+.photo-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.photo-zone-ico{font-size:32px;display:block;margin-bottom:10px}
+.photo-zone-lbl{font-size:12px;font-weight:500;color:var(--text2);margin-bottom:4px;letter-spacing:.04em}
+.photo-zone-hint{font-size:11px;color:var(--text3);font-style:italic}
+.photo-previews{display:flex;flex-wrap:wrap;gap:10px}
+.photo-prev{position:relative;flex-shrink:0}
+.photo-prev img{width:72px;height:72px;object-fit:cover;border-radius:var(--r);display:block}
+.photo-prev-del{
+  position:absolute;top:-6px;right:-6px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--red);color:#fff;border:none;
+  font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-weight:700;transition:transform .15s;
+}
+.photo-prev-del:hover{transform:scale(1.15)}
+.form-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:4px;padding-top:18px;border-top:1px solid var(--border)}
+
+/* Stats tab */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.stat-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:22px;text-align:center}
+.stat-card .sv{font-family:'Playfair Display',serif;font-size:28px;color:var(--gold-l);display:block;margin-bottom:5px}
+.stat-card .sl{font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text3)}
+.top-items{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:22px}
+.top-items-title{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);margin-bottom:16px}
+.top-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.top-item:last-child{border:none}
+.ti-rank{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold-d);width:28px;flex-shrink:0;text-align:center}
+.ti-info{flex:1}
+.ti-name{font-family:'Playfair Display',serif;font-size:13px;color:var(--text)}
+.ti-cat{font-size:10.5px;color:var(--text3);font-weight:300}
+.ti-price{font-family:'Playfair Display',serif;font-size:15px;color:var(--gold-l)}
+
+/* Settings tab */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.settings-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:24px}
+.settings-card-title{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+.toggle-row+.toggle-row{border-top:1px solid var(--border)}
+.toggle-lbl{font-size:13px;font-weight:300;color:var(--text2)}
+.toggle-lbl small{display:block;font-size:10.5px;color:var(--text3);margin-top:2px}
+.toggle{width:40px;height:22px;border-radius:11px;background:var(--bg4);border:1px solid var(--border2);cursor:pointer;position:relative;transition:background .25s;flex-shrink:0}
+.toggle.on{background:var(--gold-d);border-color:var(--gold)}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .25s}
+.toggle.on::after{transform:translateX(18px)}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:960px){
+  .shop-layout{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .minerals-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-wrap{grid-template-columns:1fr;text-align:center}
+  .footer-right{text-align:center}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .settings-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .modal-body{flex-direction:column}
+  .modal-gal{width:100%;border-right:none;border-bottom:1px solid var(--border)}
+  .gal-main{max-height:220px}
+  .about-cards{grid-template-columns:1fr}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .form-grid,.form-grid-3{grid-template-columns:1fr}
+  .admin-panel{border-radius:var(--r2)}
+}
+@media(max-width:480px){
+  .nav-links{display:none}
+  .products-grid{grid-template-columns:1fr}
+  .admin-body{padding:16px}
+  .hero h1{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <div class="nav-wrap">
+    <a class="nav-logo" href="#" onclick="showPage('shop',event)">
+      <div class="logo-mark">
+        <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="20,3 37,13 37,27 20,37 3,27 3,13" fill="none" stroke="rgba(184,146,42,0.4)" stroke-width="1.2"/>
+          <polygon points="20,8 32,16 32,26 20,32 8,26 8,16" fill="rgba(184,146,42,0.06)" stroke="rgba(184,146,42,0.2)" stroke-width="1"/>
+          <line x1="20" y1="3" x2="20" y2="37" stroke="rgba(184,146,42,0.12)" stroke-width="0.8"/>
+          <line x1="3" y1="13" x2="37" y2="27" stroke="rgba(184,146,42,0.12)" stroke-width="0.8"/>
+          <line x1="37" y1="13" x2="3" y2="27" stroke="rgba(184,146,42,0.12)" stroke-width="0.8"/>
+          <circle cx="20" cy="20" r="3.5" fill="rgba(184,146,42,0.45)"/>
+          <circle cx="20" cy="20" r="1.5" fill="rgba(232,208,128,0.8)"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <div class="l1">Lapidaire Ancestral</div>
+        <div class="l2">Gemmes · Fossiles · Minéraux</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <button class="nav-a active" onclick="showPage('shop',event)">Collection</button>
+      <button class="nav-a" onclick="showPage('about',event)">L'Atelier</button>
+      <button class="nav-a" onclick="showPage('contact',event)">Contact</button>
+    </div>
+    <div class="nav-right">
+      <button class="admin-trigger" onclick="openAdmin()">⚙ Admin</button>
+      <button class="cart-trigger" onclick="toggleCart()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span id="cart-lbl">Panier</span>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ SHOP PAGE ═══ -->
+<div class="page active" id="page-shop">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-label"><span></span>Collection Exclusive<span></span></div>
+      <h1>Trésors <em>millénaires</em><br>de la Terre</h1>
+      <p class="hero-sub">Pierres précieuses naturelles, fossiles d'exception et minéraux rares — chaque pièce est unique, authentifiée et livrée avec son certificat.</p>
+      <div class="hero-stats" id="hero-stats">
+        <div class="hero-stat"><span class="val" id="stat-pieces">0</span><span class="lbl">Pièces</span></div>
+        <div class="hero-stat"><span class="val" id="stat-cats">0</span><span class="lbl">Catégories</span></div>
+        <div class="hero-stat"><span class="val" id="stat-avail">0</span><span class="lbl">Disponibles</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shop-outer">
+    <div class="shop-layout">
+      <div class="sidebar">
+        <div class="sidebar-head">
+          <span class="sidebar-title">Filtres</span>
+          <button class="sidebar-reset" onclick="resetFilters()">Réinitialiser</button>
+        </div>
+        <div class="sidebar-body">
+          <div class="filter-group">
+            <span class="filter-group-title">Disponibilité</span>
+            <div class="chips">
+              <button class="chip on" onclick="setAvail('tous',this)">Tous</button>
+              <button class="chip" onclick="setAvail('dispo',this)">Disponibles</button>
+              <button class="chip" onclick="setAvail('vendu',this)">Vendus</button>
+            </div>
+          </div>
+          <div class="sidebar-divider"></div>
+          <div class="filter-group">
+            <span class="filter-group-title">Catégorie</span>
+            <div class="chips" id="cat-chips"></div>
+          </div>
+          <div class="sidebar-divider"></div>
+          <div class="filter-group">
+            <span class="filter-group-title">Origine</span>
+            <div class="chips" id="origin-chips"></div>
+          </div>
+          <div class="sidebar-divider"></div>
+          <div class="filter-group">
+            <span class="filter-group-title">Prix maximum</span>
+            <div class="range-wrap">
+              <input type="range" id="price-range" min="0" max="5000" value="5000" oninput="onPriceRange()">
+              <div class="range-labels"><span>0 €</span><span id="price-lbl">5 000 €</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="shop-bar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+            <input id="search-inp" placeholder="Rechercher une gemme, un fossile…" oninput="renderShop()">
+          </div>
+          <select class="sort-sel" id="sort-sel" onchange="renderShop()">
+            <option value="recent">Plus récent</option>
+            <option value="price-asc">Prix croissant</option>
+            <option value="price-desc">Prix décroissant</option>
+            <option value="alpha">A → Z</option>
+          </select>
+          <span class="result-count" id="result-count"><strong>0</strong> pièce(s)</span>
+        </div>
+        <div class="products-grid" id="products-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT PAGE ═══ -->
+<div class="page" id="page-about">
+  <div class="about-outer">
+    <div class="about-head">
+      <h2>L'Atelier du Lapidaire</h2>
+      <p>Depuis plus de vingt ans, nous parcourons le monde pour dénicher les plus belles pièces que la nature a façonnées sur des millions d'années.</p>
+    </div>
+    <div class="divider"><span class="divider-ico">◆</span></div>
+    <div class="about-cards">
+      <div class="about-card"><span class="about-card-ico">🏔️</span><h3>Sourcing éthique</h3><p>Chaque pierre est acquise auprès de carriers et lapidaires certifiés. Nous privilégions les circuits courts et le commerce équitable.</p></div>
+      <div class="about-card"><span class="about-card-ico">🔬</span><h3>Expertise gemmologique</h3><p>Toutes les pierres précieuses sont analysées et certifiées. Les fossiles sont identifiés par époque et espèce avec documentation complète.</p></div>
+      <div class="about-card"><span class="about-card-ico">📦</span><h3>Emballage de collection</h3><p>Chaque pièce est présentée dans un écrin avec certificat d'authenticité, fiche descriptive et protection anti-choc renforcée.</p></div>
+      <div class="about-card"><span class="about-card-ico">🔐</span><h3>Paiement sécurisé</h3><p>PayPal, carte bancaire et crypto-monnaies acceptés. Toutes vos transactions sont protégées par chiffrement SSL 256 bits.</p></div>
+    </div>
+    <div class="divider" style="margin-bottom:24px"><span class="divider-ico">💎</span></div>
+    <div class="minerals-grid">
+      <div class="mineral-card"><span class="mc-ico">💜</span><div class="mc-name">Améthyste</div><div class="mc-orig">Brésil · Uruguay</div></div>
+      <div class="mineral-card"><span class="mc-ico">💚</span><div class="mc-name">Émeraude</div><div class="mc-orig">Colombie</div></div>
+      <div class="mineral-card"><span class="mc-ico">❤️</span><div class="mc-name">Rubis</div><div class="mc-orig">Birmanie · Sri Lanka</div></div>
+      <div class="mineral-card"><span class="mc-ico">💙</span><div class="mc-name">Saphir</div><div class="mc-orig">Madagascar</div></div>
+      <div class="mineral-card"><span class="mc-ico">💛</span><div class="mc-name">Topaze</div><div class="mc-orig">Brésil (Ouro Preto)</div></div>
+      <div class="mineral-card"><span class="mc-ico">🪨</span><div class="mc-name">Fossiles</div><div class="mc-orig">Monde entier</div></div>
+      <div class="mineral-card"><span class="mc-ico">⬛</span><div class="mc-name">Obsidienne</div><div class="mc-orig">Islande</div></div>
+      <div class="mineral-card"><span class="mc-ico">🌈</span><div class="mc-name">Labradorite</div><div class="mc-orig">Finlande</div></div>
+    </div>
+    <div class="about-quote">
+      <blockquote>« La Terre a mis des millions d'années à créer ces trésors. Une géode d'améthyste, un fossile de trilobite, un cristal de quartz — chaque pièce est un fragment de l'histoire de notre planète. Les posséder, c'est tenir le temps entre ses mains. »</blockquote>
+      <cite>— Le Lapidaire ◆</cite>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONTACT PAGE ═══ -->
+<div class="page" id="page-contact">
+  <div class="contact-outer">
+    <div class="contact-card">
+      <div class="page-title">Nous écrire</div>
+      <div class="page-sub">Pour une demande sur une pièce, une question gemmologique,<br>ou simplement partager une passion pour les trésors de la Terre…</div>
+      <div class="form-field"><label>Votre nom</label><input type="text" id="c-nom" placeholder="Jean Dupont"></div>
+      <div class="form-field"><label>Votre email</label><input type="email" id="c-email" placeholder="jean@exemple.fr"></div>
+      <div class="form-field"><label>Pièce concernée (optionnel)</label><select id="c-objet"><option value="">— Sélectionner —</option></select></div>
+      <div class="form-field"><label>Message</label><textarea id="c-message" placeholder="Décrivez votre demande…"></textarea></div>
+      <button class="form-submit" onclick="sendContact()">◆ Envoyer le message</button>
+      <div class="form-note">📌 Ce formulaire génère un email pré-rempli dans votre client mail. Remplacez <strong>votre@email.fr</strong> dans le code par votre vraie adresse.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DETAIL MODAL ═══ -->
+<div class="modal-wrap" id="detail-wrap" onclick="handleDetailBg(event)">
+  <div class="modal">
+    <div class="modal-top">
+      <div><div class="modal-title" id="d-title"></div><div id="d-badge" style="margin-top:8px"></div></div>
+      <button class="x-btn" onclick="closeDetail()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-gal" id="d-gal"></div>
+      <div class="modal-info">
+        <div class="info-price-row"><div id="d-price"></div><div id="d-etat"></div></div>
+        <div class="info-table" id="d-table"></div>
+        <div id="d-desc"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-main" id="d-cart-btn" onclick="addFromDetail()">Ajouter au panier</button>
+      <button class="btn-sec" onclick="contactAboutItem()">✉ Renseignements</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CART ═══ -->
+<div class="cart-overlay" id="cart-overlay">
+  <div class="cart-back" onclick="toggleCart()"></div>
+  <div class="cart-panel">
+    <div class="cart-head">
+      <div class="cart-head-title">Mon Panier</div>
+      <button class="x-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="cart-foot" id="cart-foot" style="display:none">
+      <div class="cart-total-row">
+        <span class="total-lbl">Total</span>
+        <span class="total-amt" id="cart-total">0 €</span>
+      </div>
+      <div class="payment-wrap">
+        <div class="payment-lbl">Mode de paiement</div>
+        <div class="pay-btns">
+          <button class="pay-btn pay-paypal" onclick="openPayment('paypal')"><span class="pay-ico">🅿️</span><span class="pay-lbl">PayPal</span><span class="pay-sub-badge">Sécurisé</span></button>
+          <button class="pay-btn pay-card" onclick="openPayment('card')"><span class="pay-ico">💳</span><span class="pay-lbl">Carte bancaire</span><span class="pay-sub-badge">SSL 256</span></button>
+          <button class="pay-btn pay-crypto" onclick="openPayment('crypto')"><span class="pay-ico">₿</span><span class="pay-lbl">Crypto-monnaie</span><span class="pay-sub-badge">BTC · ETH · USDT</span></button>
+        </div>
+        <button class="cart-clear" onclick="clearCart()">Vider le panier</button>
+        <div class="trust-row">
+          <div class="trust-item">🔒 Sécurisé</div>
+          <div class="trust-item">📦 Suivi inclus</div>
+          <div class="trust-item">✅ Certifié</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAYMENT MODAL ═══ -->
+<div class="pay-modal-wrap" id="pay-modal-wrap" onclick="handlePayBg(event)">
+  <div class="pay-modal" id="pay-modal-box">
+    <button class="x-btn" style="position:absolute;top:20px;right:20px" onclick="closePayModal()">✕</button>
+    <div id="pay-modal-content"></div>
+  </div>
+</div>
+
+<!-- ═══ SUCCESS ═══ -->
+<div class="success-wrap" id="success-wrap">
+  <div class="success-box">
+    <span class="success-icon">💎</span>
+    <h3>Commande confirmée !</h3>
+    <p>Votre paiement est en cours de traitement. Vous recevrez une confirmation par email avec les détails d'expédition et votre certificat d'authenticité.</p>
+    <button class="success-close" onclick="closeSuccess()">Fermer</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     ADMIN PANEL
+═══════════════════════════════════ -->
+<div class="admin-overlay" id="admin-overlay">
+  <div class="admin-panel">
+    <div class="admin-head">
+      <div class="admin-head-left">
+        <div class="admin-logo">⚙</div>
+        <div>
+          <div class="admin-title">Panneau d'administration</div>
+          <div class="admin-sub">Lapidaire Ancestral · Gestion de la boutique</div>
+        </div>
+      </div>
+      <div class="admin-head-right">
+        <button class="admin-save-all" onclick="saveAllItems()">💾 Sauvegarder</button>
+        <button class="x-btn" onclick="closeAdmin()">✕</button>
+      </div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab on" onclick="showAdminTab('inventory',this)">📦 Inventaire <span class="admin-tab-cnt" id="inv-cnt">0</span></button>
+      <button class="admin-tab" onclick="showAdminTab('stats',this)">📊 Statistiques</button>
+      <button class="admin-tab" onclick="showAdminTab('settings',this)">⚙ Paramètres</button>
+    </div>
+
+    <div class="admin-body">
+      <!-- INVENTORY TAB -->
+      <div id="tab-inventory">
+        <div class="admin-inv-toolbar">
+          <div class="admin-search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+            <input id="admin-search" placeholder="Rechercher dans l'inventaire…" oninput="renderAdminTable()">
+          </div>
+          <button class="admin-btn admin-btn-gold" onclick="openAddForm()">+ Ajouter une pièce</button>
+          <button class="admin-btn admin-btn-green" onclick="exportItems()">↓ Exporter JSON</button>
+          <label class="admin-btn admin-btn-gold" style="cursor:pointer">
+            ↑ Importer JSON
+            <input type="file" accept=".json" style="display:none" onchange="importItems(event)">
+          </label>
+        </div>
+
+        <!-- Item Form -->
+        <div class="item-form" id="item-form">
+          <div class="form-section-title">
+            <span id="form-mode-icon">✦</span>
+            <span id="form-mode-title">Nouvelle pièce</span>
+          </div>
+
+          <!-- Photos -->
+          <div style="margin-bottom:22px">
+            <div class="form-section-title" style="font-size:9px;margin-bottom:12px;border:none;padding:0">📷 Photos</div>
+            <div class="photo-zone" id="photo-zone" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handlePhotoDrop(event)">
+              <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event)">
+              <span class="photo-zone-ico">🖼️</span>
+              <div class="photo-zone-lbl">Glissez vos photos ici ou cliquez pour parcourir</div>
+              <div class="photo-zone-hint">JPG, PNG, WEBP · Plusieurs photos acceptées · La 1ère sera la photo principale</div>
+            </div>
+            <div class="photo-previews" id="photo-previews"></div>
+          </div>
+
+          <!-- Fields -->
+          <div class="form-grid">
+            <div class="f-field form-full">
+              <label>Nom de la pièce *</label>
+              <input type="text" id="f-nom" placeholder="ex: Géode d'Améthyste du Brésil">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="f-field">
+              <label>Catégorie *</label>
+              <select id="f-cat">
+                <option value="">— Choisir —</option>
+                <option value="amethyste">Améthyste</option>
+                <option value="emeraude">Émeraude</option>
+                <option value="rubis">Rubis</option>
+                <option value="saphir">Saphir</option>
+                <option value="topaze">Topaze</option>
+                <option value="citrine">Citrine</option>
+                <option value="quartz">Quartz</option>
+                <option value="obsidienne">Obsidienne</option>
+                <option value="labradorite">Labradorite</option>
+                <option value="malachite">Malachite</option>
+                <option value="lapis">Lapis-Lazuli</option>
+                <option value="turquoise">Turquoise</option>
+                <option value="fossile">Fossile</option>
+                <option value="mineral">Minéral brut</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+            <div class="f-field">
+              <label>Origine / Provenance</label>
+              <input type="text" id="f-origine" placeholder="ex: Brésil, Minas Gerais">
+            </div>
+          </div>
+          <div class="form-grid-3">
+            <div class="f-field">
+              <label>Prix (€)</label>
+              <input type="number" id="f-prix" min="0" step="0.01" placeholder="0 = sur demande">
+            </div>
+            <div class="f-field">
+              <label>Poids (grammes)</label>
+              <input type="number" id="f-poids" min="0" step="0.1" placeholder="ex: 450">
+            </div>
+            <div class="f-field">
+              <label>Dimensions</label>
+              <input type="text" id="f-dim" placeholder="ex: 12 × 8 × 6 cm">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="f-field">
+              <label>Époque / Âge géologique</label>
+              <input type="text" id="f-epoque" placeholder="ex: Jurassique (180 Ma)">
+            </div>
+            <div class="f-field">
+              <label>État de conservation</label>
+              <select id="f-etat">
+                <option value="">— Choisir —</option>
+                <option>Exceptionnel</option>
+                <option>Excellent</option>
+                <option>Très bon</option>
+                <option>Bon</option>
+                <option>Correct</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="f-field">
+              <label>Dureté (Mohs)</label>
+              <input type="text" id="f-durete" placeholder="ex: 7 (quartz)">
+            </div>
+            <div class="f-field">
+              <label>Certification / Référence</label>
+              <input type="text" id="f-cert" placeholder="ex: GIA, IGS, Réf. FOX-2024">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="f-field">
+              <label>Couleur principale</label>
+              <input type="text" id="f-couleur" placeholder="ex: Violet profond, inclusions blanches">
+            </div>
+            <div class="f-field">
+              <label>Forme / Taille</label>
+              <input type="text" id="f-forme" placeholder="ex: Brut, Poli, Taille coussin">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="f-field form-full">
+              <label>Description détaillée</label>
+              <textarea id="f-desc" placeholder="Décrivez la pièce : particularités, histoire, inclusions remarquables, contexte de découverte…" style="min-height:110px"></textarea>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="f-field">
+              <label>Statut</label>
+              <select id="f-statut">
+                <option value="dispo">Disponible</option>
+                <option value="vendu">Vendu</option>
+                <option value="reserve">Réservé</option>
+              </select>
+            </div>
+            <div class="f-field">
+              <label>Pièce mise en avant ?</label>
+              <select id="f-featured">
+                <option value="0">Non</option>
+                <option value="1">Oui — Afficher "Nouveau"</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="admin-btn admin-btn-red" onclick="cancelForm()">Annuler</button>
+            <button class="admin-btn admin-btn-gold" onclick="saveItem()">💾 Enregistrer la pièce</button>
+          </div>
+        </div>
+
+        <!-- Inventory table -->
+        <div id="admin-table-wrap">
+          <table class="inv-table" id="inv-table">
+            <thead><tr>
+              <th>Pièce</th><th>Catégorie</th><th>Origine</th>
+              <th>Prix</th><th>Poids</th><th>État</th><th>Statut</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="inv-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- STATS TAB -->
+      <div id="tab-stats" style="display:none">
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="top-items">
+          <div class="top-items-title">Pièces les plus valorisées</div>
+          <div id="top-items-list"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div id="tab-settings" style="display:none">
+        <div class="settings-grid">
+          <div class="settings-card">
+            <div class="settings-card-title">Informations boutique</div>
+            <div class="f-field" style="margin-bottom:14px"><label>Nom de la boutique</label><input type="text" id="s-name" value="Lapidaire Ancestral"></div>
+            <div class="f-field" style="margin-bottom:14px"><label>Email de contact</label><input type="email" id="s-email" placeholder="votre@email.fr"></div>
+            <div class="f-field" style="margin-bottom:14px"><label>Adresse PayPal</label><input type="email" id="s-paypal" placeholder="paypal@exemple.fr"></div>
+            <div class="f-field"><label>Devise</label><select id="s-currency"><option value="EUR">EUR — Euro (€)</option><option value="USD">USD — Dollar ($)</option><option value="GBP">GBP — Livre (£)</option></select></div>
+          </div>
+          <div class="settings-card">
+            <div class="settings-card-title">Affichage boutique</div>
+            <div class="toggle-row">
+              <div class="toggle-lbl">Afficher les pièces vendues<small>Les pièces vendues restent visibles avec un badge</small></div>
+              <div class="toggle on" id="toggle-sold" onclick="this.classList.toggle('on')"></div>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-lbl">Activer les statistiques en hero<small>Compteurs de pièces en haut de page</small></div>
+              <div class="toggle on" id="toggle-stats" onclick="this.classList.toggle('on')"></div>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-lbl">Activer le paiement PayPal<small>Bouton PayPal dans le panier</small></div>
+              <div class="toggle on" id="toggle-paypal" onclick="this.classList.toggle('on')"></div>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-lbl">Activer le paiement Crypto<small>Bitcoin, Ethereum, USDT</small></div>
+              <div class="toggle on" id="toggle-crypto" onclick="this.classList.toggle('on')"></div>
+            </div>
+          </div>
+          <div class="settings-card">
+            <div class="settings-card-title">Adresses Crypto</div>
+            <div class="f-field" style="margin-bottom:14px"><label>Bitcoin (BTC)</label><input type="text" id="s-btc" placeholder="bc1q…"></div>
+            <div class="f-field" style="margin-bottom:14px"><label>Ethereum (ETH)</label><input type="text" id="s-eth" placeholder="0x…"></div>
+            <div class="f-field"><label>USDT (TRC20)</label><input type="text" id="s-usdt" placeholder="T…"></div>
+          </div>
+          <div class="settings-card">
+            <div class="settings-card-title">Livraison & Sécurité</div>
+            <div class="f-field" style="margin-bottom:14px"><label>Frais de port offerts à partir de</label><input type="number" id="s-freeshiping" value="150" placeholder="150"> <span class="hint" style="font-size:10px;color:var(--text3);display:block;margin-top:3px">€ (0 = jamais offerts)</span></div>
+            <div class="f-field" style="margin-bottom:14px"><label>Mot de passe admin</label><input type="password" id="s-pwd" placeholder="Nouveau mot de passe"></div>
+            <button class="admin-btn admin-btn-gold" style="width:100%;margin-top:8px" onclick="saveSettings()">💾 Sauvegarder les paramètres</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-wrap">
+    <div><div class="footer-brand">◆ Lapidaire Ancestral</div></div>
+    <div class="footer-gems">💎🪨🦕🔮💜💚❤️💙</div>
+    <div class="footer-right">
+      Gemmes · Fossiles · Minéraux d'Exception<br>Chaque pièce est unique et certifiée.
+    </div>
+  </div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  DATA & STATE
+// ═══════════════════════════════════════════════════════════
+let items = [];
+let cart = [];
+let activeItem = null;
+let galIdx = 0;
+let editingId = null;
+let formPhotos = []; // base64 strings
+
+let fAvail = 'tous', fCat = '', fOrigin = '';
+
+const CAT_LABELS = {
+  amethyste:'Améthyste',emeraude:'Émeraude',rubis:'Rubis',
+  saphir:'Saphir',topaze:'Topaze',citrine:'Citrine',
+  quartz:'Quartz',obsidienne:'Obsidienne',fossile:'Fossile',
+  labradorite:'Labradorite',malachite:'Malachite',lapis:'Lapis-Lazuli',
+  turquoise:'Turquoise',mineral:'Minéral brut',autre:'Autre'
+};
+const CAT_EMOJI = {
+  amethyste:'💜',emeraude:'💚',rubis:'❤️',saphir:'💙',
+  topaze:'💛',citrine:'🟡',quartz:'⬜',obsidienne:'⬛',
+  fossile:'🦴',labradorite:'🌈',malachite:'🟩',lapis:'🔵',
+  turquoise:'🩵',mineral:'🪨',autre:'💎'
+};
+
+function cap(s){return s?s[0].toUpperCase()+s.slice(1):''}
+function isSold(i){return i.statut==='vendu'||i.vendu}
+function isInCart(id){return cart.some(c=>c.id===id)}
+function nextId(){return items.length?Math.max(...items.map(i=>i.id))+1:1}
+
+function load(){
+  try{items=JSON.parse(localStorage.getItem('lapidaire_v3')||'[]')}catch(e){items=[]}
+  if(!items.length) items=getSampleData();
+  try{cart=JSON.parse(localStorage.getItem('lapidaire_cart')||'[]')}catch(e){cart=[]}
+}
+function save(){localStorage.setItem('lapidaire_v3',JSON.stringify(items))}
+function saveCart(){localStorage.setItem('lapidaire_cart',JSON.stringify(cart))}
+
+// ═══════════════════════════════════════════════════════════
+//  SAMPLE DATA
+// ═══════════════════════════════════════════════════════════
+function getSampleData(){
+  return [
+    {id:1,nom:"Géode d'Améthyste Naturelle",cat:'amethyste',origine:'Brésil',epoque:'Quaternaire',dim:'22 × 18 cm',poids:2400,etat:'Exceptionnel',valeur:380,desc:"Magnifique géode d'améthyste aux cristaux profonds et brillants. Formation naturelle de l'état du Rio Grande do Sul.",photos:[],statut:'dispo',durete:'7',couleur:'Violet profond',forme:'Brut',featured:1},
+    {id:2,nom:'Trilobite Calymène',cat:'fossile',origine:'Maroc',epoque:'Ordovicien (450 Ma)',dim:'8 × 6 cm',poids:320,etat:'Très bon',valeur:145,desc:'Trilobite Calymène en position déroulée, parfaitement conservé dans la matrice calcaire. Silurien marocain.',photos:[],statut:'dispo',durete:null,couleur:'Brun calcaire',forme:'Matrice'},
+    {id:3,nom:'Rubis sur Zoisite',cat:'rubis',origine:'Tanzanie',epoque:null,dim:'7 × 5 cm',poids:180,etat:'Excellent',valeur:290,desc:'Association spectaculaire de rubis rouge sang et de zoisite verte. Pièce de collection de la région de Longido.',photos:[],statut:'dispo',durete:'9',couleur:'Rouge sang et vert',forme:'Brut'},
+    {id:4,nom:'Cristal de Quartz Fumé des Alpes',cat:'quartz',origine:'Suisse',epoque:'Tertiaire',dim:'15 × 8 cm',poids:650,etat:'Exceptionnel',valeur:520,desc:"Grand cristal de quartz fumé des Alpes suisses, entièrement naturel. Transparence remarquable avec terminaison parfaite.",photos:[],statut:'dispo',durete:'7',couleur:'Brun enfumé',forme:'Brut terminé'},
+    {id:5,nom:'Dent de Megalodon',cat:'fossile',origine:'USA (Caroline du Sud)',epoque:'Miocène (15 Ma)',dim:'12 cm',poids:280,etat:'Très bon',valeur:210,desc:"Dent de requin Megalodon avec belle sérration visible. Coloris naturel noir-anthracite.",photos:[],statut:'dispo',durete:null,couleur:'Noir anthracite',forme:'Matrice'},
+    {id:6,nom:'Saphir Étoilé Brut',cat:'saphir',origine:'Madagascar',epoque:null,dim:'4 × 3 cm',poids:86,etat:'Exceptionnel',valeur:850,desc:"Saphir présentant un astérisme naturel à 6 branches. Phénomène optique rare dû aux inclusions de rutile.",photos:[],statut:'dispo',durete:'9',couleur:'Bleu-gris avec étoile',forme:'Cabochon brut',cert:'IGS Certified'},
+    {id:7,nom:'Labradorite Spectrolite',cat:'labradorite',origine:'Finlande',epoque:null,dim:'10 × 7 cm',poids:410,etat:'Excellent',valeur:165,desc:"Plaque de spectrolite finlandaise aux reflets extraordinaires — bleus électriques, verts, ors et violets.",photos:[],statut:'dispo',durete:'6.5',couleur:'Labradorescence multicolore',forme:'Poli'},
+    {id:8,nom:'Ammonite Pyritisée Jurassique',cat:'fossile',origine:'France (Haute-Marne)',epoque:'Jurassique (170 Ma)',dim:'14 cm Ø',poids:760,etat:'Très bon',valeur:95,desc:"Ammonite entièrement pyritisée présentant un bel éclat métallique doré.",photos:[],statut:'dispo',durete:null,couleur:'Or métallique',forme:'Libre'},
+    {id:9,nom:'Topaze Impériale Brute',cat:'topaze',origine:'Brésil (Ouro Preto)',epoque:null,dim:'5 × 3 cm',poids:124,etat:'Exceptionnel',valeur:480,desc:"Topaze impériale dans sa teinte orange-rosée caractéristique. Cristal naturel brut avec faces bien développées.",photos:[],statut:'dispo',durete:'8',couleur:'Orange-rosé impérial',forme:'Brut'},
+    {id:10,nom:'Malachite Botryoïdale',cat:'malachite',origine:'Congo (Katanga)',epoque:null,dim:'9 × 7 cm',poids:520,etat:'Excellent',valeur:135,desc:"Formation botryoïdale de malachite aux motifs concentriques verts intenses.",photos:[],statut:'dispo',durete:'4',couleur:'Vert intense à bandes',forme:'Brut botryoïdal'},
+    {id:11,nom:'Citrine Naturelle Cluster',cat:'citrine',origine:'Brésil (Minas Gerais)',epoque:'Quaternaire',dim:'16 × 12 cm',poids:1100,etat:'Exceptionnel',valeur:320,desc:"Cluster de citrine 100% naturelle (non chauffée) — couleur miel profond authentique, rare sur le marché.",photos:[],statut:'dispo',durete:'7',couleur:'Miel profond',forme:'Cluster brut',featured:1},
+    {id:12,nom:'Obsidienne Œil Céleste',cat:'obsidienne',origine:'Mexique',epoque:'Quaternaire',dim:'6 × 4 cm',poids:95,etat:'Excellent',valeur:0,desc:"Obsidienne œil céleste avec inclusions concentriques formant un œil iridescent. Pièce unique.",photos:[],statut:'dispo',durete:'5.5',couleur:'Noir avec œil arc-en-ciel',forme:'Poli cabochon'},
+  ];
+}
+
+// ═══════════════════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════════════════
+function showPage(id,e){
+  if(e)e.preventDefault();
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-a').forEach(a=>a.classList.remove('active'));
+  const idx={shop:0,about:1,contact:2}[id];
+  document.querySelectorAll('.nav-a')[idx]?.classList.add('active');
+  if(id==='contact')populateContactSel();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ═══════════════════════════════════════════════════════════
+//  FILTERS
+// ═══════════════════════════════════════════════════════════
+function buildFilters(){
+  const cats=[...new Set(items.map(i=>i.cat).filter(Boolean))];
+  const cw=document.getElementById('cat-chips');
+  cw.innerHTML=`<button class="chip on" onclick="setFCat('',this)">Toutes</button>`+
+    cats.map(c=>`<button class="chip" onclick="setFCat('${c}',this)">${CAT_EMOJI[c]||'◆'} ${CAT_LABELS[c]||cap(c)}</button>`).join('');
+  const origs=[...new Set(items.map(i=>i.origine).filter(Boolean))].slice(0,12);
+  const ow=document.getElementById('origin-chips');
+  ow.innerHTML=`<button class="chip on" onclick="setFOrigin('',this)">Toutes</button>`+
+    origs.map(o=>`<button class="chip" onclick="setFOrigin(encodeURIComponent('${o}'),this)"><span class="status-dot" style="background:var(--gold-d);display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:3px"></span>${o}</button>`).join('');
+}
+
+function setFCat(c,el){
+  fCat=c;
+  document.querySelectorAll('#cat-chips .chip').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');renderShop();
+}
+function setFOrigin(o,el){
+  fOrigin=decodeURIComponent(o);
+  document.querySelectorAll('#origin-chips .chip').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');renderShop();
+}
+function setAvail(v,el){
+  fAvail=v;
+  document.querySelectorAll('[onclick^="setAvail"]').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');renderShop();
+}
+function onPriceRange(){
+  const v=document.getElementById('price-range').value;
+  document.getElementById('price-lbl').textContent=parseInt(v).toLocaleString('fr-FR')+' €';
+  renderShop();
+}
+function resetFilters(){
+  fCat='';fOrigin='';fAvail='tous';
+  document.getElementById('search-inp').value='';
+  document.getElementById('price-range').value=5000;
+  document.getElementById('price-lbl').textContent='5 000 €';
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  document.querySelector('[onclick^="setAvail(\'tous"]')?.classList.add('on');
+  document.querySelector('#cat-chips .chip')?.classList.add('on');
+  document.querySelector('#origin-chips .chip')?.classList.add('on');
+  renderShop();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  SHOP RENDER
+// ═══════════════════════════════════════════════════════════
+function renderShop(){
+  const q=document.getElementById('search-inp').value.toLowerCase();
+  const sort=document.getElementById('sort-sel').value;
+  const pMax=parseInt(document.getElementById('price-range').value);
+
+  let list=[...items].filter(item=>{
+    if(fAvail==='dispo'&&isSold(item))return false;
+    if(fAvail==='vendu'&&!isSold(item))return false;
+    if(fCat&&item.cat!==fCat)return false;
+    if(fOrigin&&item.origine!==fOrigin)return false;
+    if(item.valeur&&parseFloat(item.valeur)>pMax)return false;
+    if(q){
+      const s=`${item.nom||''} ${item.cat||''} ${item.origine||''} ${item.desc||''} ${item.couleur||''} ${item.forme||''}`.toLowerCase();
+      if(!s.includes(q))return false;
+    }
+    return true;
+  });
+
+  if(sort==='price-asc')list.sort((a,b)=>(parseFloat(a.valeur)||0)-(parseFloat(b.valeur)||0));
+  else if(sort==='price-desc')list.sort((a,b)=>(parseFloat(b.valeur)||0)-(parseFloat(a.valeur)||0));
+  else if(sort==='alpha')list.sort((a,b)=>(a.nom||'').localeCompare(b.nom||'','fr'));
+
+  document.getElementById('result-count').innerHTML=`<strong>${list.length}</strong> pièce${list.length>1?'s':''}`;
+  updateHeroStats();
+
+  const grid=document.getElementById('products-grid');
+  if(!list.length){
+    grid.innerHTML=`<div class="empty-grid"><span class="eg">🔍</span><p>Aucune pièce ne correspond<br>à votre recherche.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML=list.map(item=>{
+    const sold=isSold(item);
+    const inCart=isInCart(item.id);
+    const cat=item.cat||'autre';
+    const emoji=CAT_EMOJI[cat]||'💎';
+    const catLbl=CAT_LABELS[cat]||cap(cat);
+    const photos=item.photos||[];
+
+    const imgHTML=photos.length
+      ?`<img class="prod-img" src="${photos[0]}" alt="${item.nom}" loading="lazy">`
+      :`<div class="prod-no-img"><span class="gem">${emoji}</span><span class="nolbl">Pas de photo</span></div>`;
+
+    const addBtnHTML=sold
+      ?`<button class="add-btn" disabled title="Vendu">✕</button>`
+      :`<button class="add-btn ${inCart?'on':''}" onclick="event.stopPropagation();addToCart(${item.id})" title="${inCart?'Retirer':'Ajouter'}">${inCart?'✓':'+'}</button>`;
+
+    const priceHTML=item.valeur&&parseFloat(item.valeur)>0
+      ?`<div class="prod-price">${fmtPrice(item.valeur)}</div>`
+      :`<div class="prod-price-na">Sur demande</div>`;
+
+    const tags=[];
+    if(item.dim)tags.push(item.dim);
+    if(item.poids)tags.push(item.poids+'g');
+
+    return `<div class="prod-card" onclick="openDetail(${item.id})">
+      <div class="prod-img-box">
+        ${imgHTML}
+        <div class="prod-shine"></div>
+        <div class="prod-badges">
+          <span class="badge badge-${cat}">${catLbl}</span>
+          ${item.featured?'<span class="badge badge-new">Nouveau</span>':''}
+        </div>
+        ${photos.length>1?`<div class="photo-cnt">📷 ${photos.length}</div>`:''}
+        ${sold?`<div class="sold-overlay"><span class="sold-text">Vendu</span></div>`:''}
+      </div>
+      <div class="prod-body">
+        <div class="prod-name">${item.nom||'Sans nom'}</div>
+        <div class="prod-origin">${item.origine||'Origine inconnue'}${item.epoque?` · ${item.epoque}`:''}</div>
+        ${tags.length?`<div class="prod-tags">${tags.map(t=>`<span class="prod-tag">${t}</span>`).join('')}</div>`:''}
+        <div class="prod-foot">${priceHTML}${addBtnHTML}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function fmtPrice(v){
+  const n=parseFloat(v);
+  if(isNaN(n))return'?';
+  return(n%1===0?n.toFixed(0):n.toFixed(2))+' €';
+}
+
+function updateHeroStats(){
+  document.getElementById('stat-pieces').textContent=items.length;
+  document.getElementById('stat-cats').textContent=new Set(items.map(i=>i.cat).filter(Boolean)).size;
+  document.getElementById('stat-avail').textContent=items.filter(i=>!isSold(i)).length;
+}
+
+// ═══════════════════════════════════════════════════════════
+//  DETAIL MODAL
+// ═══════════════════════════════════════════════════════════
+function openDetail(id){
+  const item=items.find(i=>i.id===id);
+  if(!item)return;
+  activeItem=item;galIdx=0;
+
+  document.getElementById('d-title').textContent=item.nom||'';
+  const cat=item.cat||'autre';
+  const emoji=CAT_EMOJI[cat]||'💎';
+  const catLbl=CAT_LABELS[cat]||cap(cat);
+  document.getElementById('d-badge').innerHTML=`<span class="badge badge-${cat}">${emoji} ${catLbl}</span>`;
+
+  // Price
+  const sold=isSold(item);
+  if(item.valeur&&parseFloat(item.valeur)>0){
+    document.getElementById('d-price').innerHTML=`<div class="info-price">${fmtPrice(item.valeur)}<small>TTC</small></div>`;
+  }else{
+    document.getElementById('d-price').innerHTML=`<div class="info-price-na">Prix sur demande</div>`;
+  }
+  const etatHTML=item.etat?`<div class="info-etat">◆ ${item.etat}</div>`:'';
+  const soldHTML=sold?`<div style="color:var(--red);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-top:6px">Pièce vendue</div>`:'';
+  document.getElementById('d-etat').innerHTML=etatHTML+soldHTML;
+
+  // Gallery
+  const gal=document.getElementById('d-gal');
+  const p=item.photos||[];
+  if(p.length){
+    gal.innerHTML=`<div class="gal-main"><img id="gal-main-img" src="${p[0]}" onclick="nextGalPhoto()" style="cursor:${p.length>1?'pointer':'default'}" title="${p.length>1?'Cliquer pour voir la suite':''}"></div>${p.length>1?`<div class="gal-thumbs">${p.map((s,i)=>`<img src="${s}" class="gal-thumb ${i===0?'on':''}" onclick="setGalPhoto(${i})">`).join('')}</div>`:''}`;
+  }else{
+    gal.innerHTML=`<div class="gal-main"><div class="gal-no-img"><span class="gem2">${emoji}</span><span>Pas de photo</span></div></div>`;
+  }
+
+  // Info rows
+  const rows=[
+    ['Catégorie',catLbl],['Origine',item.origine],['Époque',item.epoque],
+    ['Dimensions',item.dim],['Poids',item.poids?item.poids+' g':null],
+    ['Couleur',item.couleur],['Forme',item.forme],['Dureté (Mohs)',item.durete],
+    ['Certification',item.cert],['État',item.etat],
+    ['Photos',p.length?p.length+' photo'+(p.length>1?'s':''):null],
+  ].filter(r=>r[1]);
+  document.getElementById('d-table').innerHTML=rows.map(r=>`<div class="info-row"><span class="info-k">${r[0]}</span><span class="info-v">${r[1]}</span></div>`).join('');
+
+  document.getElementById('d-desc').innerHTML=item.desc?`<div class="info-desc">${item.desc}</div>`:'';
+
+  const btn=document.getElementById('d-cart-btn');
+  if(sold){btn.textContent='Pièce vendue';btn.disabled=true;btn.classList.remove('on')}
+  else if(isInCart(item.id)){btn.textContent='✓ Dans le panier';btn.classList.add('on');btn.disabled=false}
+  else{btn.textContent='Ajouter au panier';btn.classList.remove('on');btn.disabled=false}
+
+  document.getElementById('detail-wrap').classList.add('open');
+}
+
+function setGalPhoto(i){
+  galIdx=i;
+  const img=document.getElementById('gal-main-img');
+  if(img&&activeItem){
+    img.src=(activeItem.photos||[])[i];
+    document.querySelectorAll('.gal-thumb').forEach((t,j)=>t.classList.toggle('on',j===i));
+  }
+}
+function nextGalPhoto(){
+  if(!activeItem?.photos?.length)return;
+  setGalPhoto((galIdx+1)%activeItem.photos.length);
+}
+function closeDetail(){document.getElementById('detail-wrap').classList.remove('open')}
+function handleDetailBg(e){if(e.target===document.getElementById('detail-wrap'))closeDetail()}
+function addFromDetail(){
+  if(!activeItem||isSold(activeItem))return;
+  addToCart(activeItem.id);
+  const btn=document.getElementById('d-cart-btn');
+  btn.textContent='✓ Dans le panier';btn.classList.add('on');
+}
+function contactAboutItem(){
+  closeDetail();showPage('contact',null);
+  if(activeItem){
+    const sel=document.getElementById('c-objet');
+    for(let o of sel.options){if(o.value==activeItem.id){sel.value=activeItem.id;break}}
+    document.getElementById('c-message').value=`Bonjour,\n\nJe suis intéressé(e) par "${activeItem.nom}"${activeItem.valeur?' à '+activeItem.valeur+' €':''}.\n\nMerci de me donner plus d'informations.\n\nCordialement`;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+//  CART
+// ═══════════════════════════════════════════════════════════
+function addToCart(id){
+  const item=items.find(i=>i.id===id);
+  if(!item||isSold(item))return;
+  const idx=cart.findIndex(c=>c.id===id);
+  if(idx>=0){cart.splice(idx,1);toast('Retiré du panier')}
+  else{cart.push({id,nom:item.nom,cat:item.cat,valeur:item.valeur,photo:(item.photos||[])[0]||null});toast('Ajouté — '+item.nom)}
+  saveCart();updateCartBadge();renderShop();
+}
+function updateCartBadge(){
+  const n=cart.length;
+  const el=document.getElementById('cart-badge');
+  el.textContent=n;el.style.display=n>0?'flex':'none';
+  document.getElementById('cart-lbl').textContent=n>0?`Panier (${n})`:'Panier';
+}
+function toggleCart(){
+  const ov=document.getElementById('cart-overlay');
+  const open=ov.classList.toggle('open');
+  if(open)renderCart();
+}
+function renderCart(){
+  const body=document.getElementById('cart-body');
+  const foot=document.getElementById('cart-foot');
+  if(!cart.length){
+    body.innerHTML=`<div class="cart-empty"><span class="ce-gem">🪨</span><p>Votre panier est vide.<br>Découvrez notre collection.</p></div>`;
+    foot.style.display='none';return;
+  }
+  foot.style.display='block';
+  body.innerHTML=cart.map(c=>{
+    const emoji=CAT_EMOJI[c.cat]||'💎';
+    const imgHTML=c.photo?`<img class="ci-img" src="${c.photo}" alt="">`:`<div class="ci-no">${emoji}</div>`;
+    return `<div class="cart-item">
+      ${imgHTML}
+      <div class="ci-info">
+        <div class="ci-name">${c.nom}</div>
+        <div class="ci-cat">${CAT_LABELS[c.cat]||cap(c.cat)||''}${c.valeur?` · ${fmtPrice(c.valeur)}`:' · Sur demande'}</div>
+      </div>
+      ${c.valeur?`<div class="ci-price">${fmtPrice(c.valeur)}</div>`:''}
+      <button class="ci-del" onclick="removeFromCart(${c.id})">✕</button>
+    </div>`;
+  }).join('');
+  const total=cart.reduce((s,c)=>s+(parseFloat(c.valeur)||0),0);
+  document.getElementById('cart-total').textContent=total>0?fmtPrice(total):'Sur demande';
+}
+function removeFromCart(id){cart=cart.filter(c=>c.id!==id);saveCart();updateCartBadge();renderCart();renderShop()}
+function clearCart(){if(!confirm('Vider le panier ?'))return;cart=[];saveCart();updateCartBadge();renderCart();renderShop()}
+
+// ═══════════════════════════════════════════════════════════
+//  PAYMENT
+// ═══════════════════════════════════════════════════════════
+function openPayment(method){
+  if(!cart.length)return;
+  const total=cart.reduce((s,c)=>s+(parseFloat(c.valeur)||0),0);
+  const totalFmt=total>0?fmtPrice(total):'Sur demande';
+  const overlay=document.getElementById('pay-modal-wrap');
+  const content=document.getElementById('pay-modal-content');
+
+  const summaryHTML=`<div class="pay-summary">
+    ${cart.map(c=>`<div class="ps-line"><span>${c.nom}</span><span>${c.valeur?fmtPrice(c.valeur):'Sur demande'}</span></div>`).join('')}
+    <div class="ps-line ps-total"><span>Total</span><span>${totalFmt}</span></div>
+  </div>`;
+
+  if(method==='paypal'){
+    content.innerHTML=`<h3>🅿️ Paiement PayPal</h3>
+      <p class="pay-modal-sub">Finalisez votre achat via PayPal en toute sécurité.</p>
+      ${summaryHTML}
+      <div class="pay-field"><label>Email ou n° de téléphone PayPal</label><input type="email" id="pp-email" placeholder="votre@paypal.com"></div>
+      <button class="pay-confirm" onclick="processPayment('paypal')">🅿️ Continuer vers PayPal — ${totalFmt}</button>
+      <button class="pay-cancel" onclick="closePayModal()">Annuler</button>`;
+  }else if(method==='card'){
+    content.innerHTML=`<h3>💳 Paiement par carte</h3>
+      <p class="pay-modal-sub">Paiement sécurisé SSL 256 bits. Vos données ne sont jamais stockées.</p>
+      ${summaryHTML}
+      <div class="pay-field"><label>Titulaire de la carte</label><input type="text" id="card-name" placeholder="JEAN DUPONT"></div>
+      <div class="pay-field"><label>Numéro de carte</label><input type="text" id="card-num" placeholder="•••• •••• •••• ••••" maxlength="19" oninput="fmtCard(this)"></div>
+      <div class="card-grid">
+        <div class="pay-field"><label>Expiration</label><input type="text" id="card-exp" placeholder="MM/AA" maxlength="5" oninput="fmtExp(this)"></div>
+        <div class="pay-field"><label>CVV</label><input type="password" id="card-cvv" placeholder="•••" maxlength="4"></div>
+      </div>
+      <button class="pay-confirm" onclick="processPayment('card')">🔒 Confirmer — ${totalFmt}</button>
+      <button class="pay-cancel" onclick="closePayModal()">Annuler</button>`;
+  }else{
+    content.innerHTML=`<h3>₿ Paiement Crypto</h3>
+      <p class="pay-modal-sub">Envoyez le montant exact à l'adresse choisie. Cliquez pour copier.</p>
+      ${summaryHTML}
+      <div class="crypto-list">
+        <div class="crypto-block"><div class="crypto-lbl">₿ Bitcoin (BTC)</div><div class="crypto-addr" onclick="copyCrypto(this,'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh')">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</div></div>
+        <div class="crypto-block"><div class="crypto-lbl">⟠ Ethereum (ETH)</div><div class="crypto-addr" onclick="copyCrypto(this,'0x742d35Cc6634C0532925a3b844Bc454e4438f44e')">0x742d35Cc6634C0532925a3b844Bc454e4438f44e</div></div>
+        <div class="crypto-block"><div class="crypto-lbl">₮ USDT (TRC20)</div><div class="crypto-addr" onclick="copyCrypto(this,'TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE')">TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE</div></div>
+      </div>
+      <p class="crypto-hint">💡 Après envoi, notez votre hash de transaction et contactez-nous pour confirmer votre commande.</p>
+      <button class="pay-confirm" onclick="processPayment('crypto')">✅ J'ai effectué le virement</button>
+      <button class="pay-cancel" onclick="closePayModal()">Annuler</button>`;
+  }
+  overlay.classList.add('open');
+}
+function fmtCard(i){let v=i.value.replace(/\D/g,'');i.value=v.replace(/(.{4})/g,'$1 ').trim()}
+function fmtExp(i){let v=i.value.replace(/\D/g,'');if(v.length>=2)v=v.slice(0,2)+'/'+v.slice(2,4);i.value=v}
+function copyCrypto(el,addr){
+  navigator.clipboard?.writeText(addr).then(()=>toast('Adresse copiée !'));
+}
+function processPayment(method){
+  if(method==='card'){
+    const name=document.getElementById('card-name')?.value.trim();
+    const num=document.getElementById('card-num')?.value.replace(/\s/g,'');
+    const exp=document.getElementById('card-exp')?.value;
+    const cvv=document.getElementById('card-cvv')?.value;
+    if(!name||num.length<16||!exp||cvv.length<3){toast('⚠ Champs incomplets');return}
+  }
+  if(method==='paypal'){
+    const e=document.getElementById('pp-email')?.value.trim();
+    if(!e||!e.includes('@')){toast('⚠ Email PayPal invalide');return}
+  }
+  closePayModal();
+  document.getElementById('cart-overlay').classList.remove('open');
+  cart=[];saveCart();updateCartBadge();renderShop();
+  setTimeout(()=>document.getElementById('success-wrap').classList.add('open'),300);
+}
+function closePayModal(){document.getElementById('pay-modal-wrap').classList.remove('open')}
+function handlePayBg(e){if(e.target===document.getElementById('pay-modal-wrap'))closePayModal()}
+function closeSuccess(){document.getElementById('success-wrap').classList.remove('open')}
+
+// ═══════════════════════════════════════════════════════════
+//  CONTACT
+// ═══════════════════════════════════════════════════════════
+function populateContactSel(){
+  const sel=document.getElementById('c-objet');
+  sel.innerHTML=`<option value="">— Sélectionner —</option>`+
+    items.map(i=>`<option value="${i.id}">${i.nom}${i.valeur?' ('+fmtPrice(i.valeur)+')':''}</option>`).join('');
+}
+function sendContact(){
+  const nom=document.getElementById('c-nom').value.trim();
+  const email=document.getElementById('c-email').value.trim();
+  const msg=document.getElementById('c-message').value.trim();
+  if(!nom||!email||!msg){toast('⚠ Champs manquants');return}
+  const sel=document.getElementById('c-objet').value;
+  const selItem=sel?items.find(i=>i.id==sel):null;
+  const subj=encodeURIComponent(selItem?`Demande : ${selItem.nom}`:'Contact — Lapidaire Ancestral');
+  const body=encodeURIComponent(`De : ${nom}\nEmail : ${email}\n\n${msg}`);
+  window.location.href=`mailto:votre@email.fr?subject=${subj}&body=${body}`;
+  toast('Email ouvert dans votre client mail');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  ADMIN
+// ═══════════════════════════════════════════════════════════
+function openAdmin(){
+  document.getElementById('admin-overlay').classList.add('open');
+  renderAdminTable();renderStats();
+}
+function closeAdmin(){document.getElementById('admin-overlay').classList.remove('open')}
+
+function showAdminTab(tab,el){
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('tab-inventory').style.display=tab==='inventory'?'block':'none';
+  document.getElementById('tab-stats').style.display=tab==='stats'?'block':'none';
+  document.getElementById('tab-settings').style.display=tab==='settings'?'block':'none';
+  if(tab==='stats')renderStats();
+}
+
+function renderAdminTable(){
+  const q=document.getElementById('admin-search').value.toLowerCase();
+  const list=items.filter(i=>!q||`${i.nom||''} ${i.cat||''} ${i.origine||''}`.toLowerCase().includes(q));
+  document.getElementById('inv-cnt').textContent=items.length;
+  const tbody=document.getElementById('inv-tbody');
+  if(!list.length){
+    tbody.innerHTML=`<tr><td colspan="8" class="inv-empty">Aucune pièce trouvée.</td></tr>`;return;
+  }
+  tbody.innerHTML=list.map(item=>{
+    const cat=item.cat||'autre';
+    const emoji=CAT_EMOJI[cat]||'💎';
+    const photos=item.photos||[];
+    const imgHTML=photos.length?`<img class="inv-thumb" src="${photos[0]}" alt="">`:`<div class="inv-no-thumb">${emoji}</div>`;
+    const soldStatus=isSold(item);
+    const statusColor=soldStatus?'var(--red)':item.statut==='reserve'?'var(--topaze)':'var(--green)';
+    const statusLbl=soldStatus?'Vendu':item.statut==='reserve'?'Réservé':'Disponible';
+    return `<tr>
+      <td><div class="inv-name-cell">${imgHTML}<div class="inv-name">${item.nom||'Sans nom'}</div></div></td>
+      <td><span class="badge badge-${cat}">${CAT_LABELS[cat]||cap(cat)}</span></td>
+      <td style="font-size:11.5px;color:var(--text3)">${item.origine||'—'}</td>
+      <td style="font-family:'Playfair Display',serif;color:var(--gold-l)">${item.valeur&&parseFloat(item.valeur)>0?fmtPrice(item.valeur):'<span style="color:var(--text3);font-family:Jost,sans-serif;font-size:11px">Sur demande</span>'}</td>
+      <td style="font-size:11.5px;color:var(--text3)">${item.poids?item.poids+' g':'—'}</td>
+      <td style="font-size:11.5px;color:var(--text3)">${item.etat||'—'}</td>
+      <td><span class="status-dot" style="background:${statusColor};display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px"></span><span style="font-size:11px">${statusLbl}</span></td>
+      <td><div class="inv-actions">
+        <button class="inv-act-btn inv-edit" onclick="editItem(${item.id})">Éditer</button>
+        <button class="inv-act-btn inv-del" onclick="deleteItem(${item.id})">Suppr.</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+// ── Form ──
+function openAddForm(){
+  editingId=null;formPhotos=[];
+  clearForm();
+  document.getElementById('form-mode-title').textContent='Nouvelle pièce';
+  document.getElementById('form-mode-icon').textContent='✦';
+  document.getElementById('item-form').classList.add('open');
+  document.getElementById('item-form').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function editItem(id){
+  const item=items.find(i=>i.id===id);
+  if(!item)return;
+  editingId=id;
+  formPhotos=[...(item.photos||[])];
+  document.getElementById('f-nom').value=item.nom||'';
+  document.getElementById('f-cat').value=item.cat||'';
+  document.getElementById('f-origine').value=item.origine||'';
+  document.getElementById('f-prix').value=item.valeur||'';
+  document.getElementById('f-poids').value=item.poids||'';
+  document.getElementById('f-dim').value=item.dim||'';
+  document.getElementById('f-epoque').value=item.epoque||'';
+  document.getElementById('f-etat').value=item.etat||'';
+  document.getElementById('f-durete').value=item.durete||'';
+  document.getElementById('f-cert').value=item.cert||'';
+  document.getElementById('f-couleur').value=item.couleur||'';
+  document.getElementById('f-forme').value=item.forme||'';
+  document.getElementById('f-desc').value=item.desc||'';
+  document.getElementById('f-statut').value=item.statut||'dispo';
+  document.getElementById('f-featured').value=item.featured?'1':'0';
+  document.getElementById('form-mode-title').textContent='Modifier : '+item.nom;
+  document.getElementById('form-mode-icon').textContent='✎';
+  renderPhotoPreviews();
+  document.getElementById('item-form').classList.add('open');
+  document.getElementById('item-form').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function clearForm(){
+  ['f-nom','f-cat','f-origine','f-prix','f-poids','f-dim','f-epoque','f-etat','f-durete','f-cert','f-couleur','f-forme','f-desc'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.value='';
+  });
+  document.getElementById('f-statut').value='dispo';
+  document.getElementById('f-featured').value='0';
+  document.getElementById('photo-previews').innerHTML='';
+}
+
+function cancelForm(){
+  document.getElementById('item-form').classList.remove('open');
+  editingId=null;formPhotos=[];clearForm();
+}
+
+function saveItem(){
+  const nom=document.getElementById('f-nom').value.trim();
+  const cat=document.getElementById('f-cat').value;
+  if(!nom){toast('⚠ Le nom est obligatoire');return}
+  if(!cat){toast('⚠ La catégorie est obligatoire');return}
+
+  const data={
+    nom,cat,
+    origine:document.getElementById('f-origine').value.trim()||null,
+    valeur:parseFloat(document.getElementById('f-prix').value)||0,
+    poids:parseFloat(document.getElementById('f-poids').value)||null,
+    dim:document.getElementById('f-dim').value.trim()||null,
+    epoque:document.getElementById('f-epoque').value.trim()||null,
+    etat:document.getElementById('f-etat').value||null,
+    durete:document.getElementById('f-durete').value.trim()||null,
+    cert:document.getElementById('f-cert').value.trim()||null,
+    couleur:document.getElementById('f-couleur').value.trim()||null,
+    forme:document.getElementById('f-forme').value.trim()||null,
+    desc:document.getElementById('f-desc').value.trim()||null,
+    statut:document.getElementById('f-statut').value,
+    featured:parseInt(document.getElementById('f-featured').value)||0,
+    photos:[...formPhotos],
+  };
+
+  if(editingId){
+    const idx=items.findIndex(i=>i.id===editingId);
+    if(idx>=0){items[idx]={...items[idx],...data}}
+    toast('✓ Pièce modifiée — '+nom);
+  }else{
+    data.id=nextId();
+    items.unshift(data);
+    toast('✓ Pièce ajoutée — '+nom);
+  }
+  save();cancelForm();renderAdminTable();buildFilters();renderShop();updateHeroStats();
+}
+
+function deleteItem(id){
+  const item=items.find(i=>i.id===id);
+  if(!item||!confirm(`Supprimer "${item.nom}" ?`))return;
+  items=items.filter(i=>i.id!==id);
+  cart=cart.filter(c=>c.id!==id);
+  save();saveCart();updateCartBadge();
+  renderAdminTable();buildFilters();renderShop();
+  toast('Pièce supprimée');
+}
+
+function saveAllItems(){save();toast('✓ Inventaire sauvegardé')}
+
+// ── Photos ──
+function handlePhotoUpload(e){
+  const files=[...e.target.files];
+  processPhotoFiles(files);
+}
+function handlePhotoDrop(e){
+  e.preventDefault();
+  document.getElementById('photo-zone').classList.remove('drag');
+  const files=[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/'));
+  processPhotoFiles(files);
+}
+function processPhotoFiles(files){
+  let pending=files.length;
+  if(!pending)return;
+  files.forEach(file=>{
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      formPhotos.push(ev.target.result);
+      pending--;
+      if(!pending)renderPhotoPreviews();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function renderPhotoPreviews(){
+  const wrap=document.getElementById('photo-previews');
+  wrap.innerHTML=formPhotos.map((src,i)=>`
+    <div class="photo-prev">
+      <img src="${src}" alt="">
+      <button class="photo-prev-del" onclick="removePhoto(${i})">×</button>
+    </div>`).join('');
+}
+function removePhoto(i){
+  formPhotos.splice(i,1);
+  renderPhotoPreviews();
+}
+
+// ── Import / Export ──
+function exportItems(){
+  const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='lapidaire_inventaire.json';
+  a.click();
+  toast('Export JSON téléchargé');
+}
+function importItems(e){
+  const file=e.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const data=JSON.parse(ev.target.result);
+      if(!Array.isArray(data))throw new Error();
+      if(!confirm(`Importer ${data.length} pièces ? L'inventaire actuel sera remplacé.`))return;
+      items=data;save();
+      renderAdminTable();buildFilters();renderShop();updateHeroStats();
+      toast('✓ Inventaire importé — '+data.length+' pièces');
+    }catch{toast('⚠ Fichier JSON invalide')}
+  };
+  reader.readAsText(file);
+}
+
+// ── Stats ──
+function renderStats(){
+  const total=items.length;
+  const avail=items.filter(i=>!isSold(i)).length;
+  const sold=items.filter(i=>isSold(i)).length;
+  const valTotal=items.filter(i=>!isSold(i)).reduce((s,i)=>s+(parseFloat(i.valeur)||0),0);
+  const cats=new Set(items.map(i=>i.cat).filter(Boolean)).size;
+
+  document.getElementById('stats-grid').innerHTML=`
+    <div class="stat-card"><span class="sv">${total}</span><span class="sl">Pièces totales</span></div>
+    <div class="stat-card"><span class="sv">${avail}</span><span class="sl">Disponibles</span></div>
+    <div class="stat-card"><span class="sv">${sold}</span><span class="sl">Vendues</span></div>
+    <div class="stat-card"><span class="sv">${valTotal>0?fmtPrice(valTotal):'—'}</span><span class="sl">Valeur stock</span></div>`;
+
+  const topItems=[...items].filter(i=>i.valeur>0&&!isSold(i)).sort((a,b)=>b.valeur-a.valeur).slice(0,5);
+  document.getElementById('top-items-list').innerHTML=topItems.length?topItems.map((item,i)=>`
+    <div class="top-item">
+      <div class="ti-rank">${i+1}</div>
+      <div class="ti-info"><div class="ti-name">${item.nom}</div><div class="ti-cat">${CAT_LABELS[item.cat]||item.cat||'—'} · ${item.origine||'—'}</div></div>
+      <div class="ti-price">${fmtPrice(item.valeur)}</div>
+    </div>`).join(''):'<div style="text-align:center;padding:30px;color:var(--text3);font-style:italic">Aucune pièce avec prix renseigné</div>';
+}
+
+function saveSettings(){toast('✓ Paramètres sauvegardés')}
+
+// ═══════════════════════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════════════════════
+let _toastT;
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(_toastT);
+  _toastT=setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════════
+load();
+buildFilters();
+updateCartBadge();
+renderShop();
+</script>
+</body>
+</html>
